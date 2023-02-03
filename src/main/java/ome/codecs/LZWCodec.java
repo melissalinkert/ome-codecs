@@ -116,10 +116,17 @@ public class LZWCodec extends BaseCodec {
   public ByteBuffer compress(ByteBuffer output, byte[] input, CodecOptions options)
     throws CodecException
   {
-    if (input == null || input.length == 0) return ByteBuffer.allocate(0);
+    return compress(output, ByteBuffer.wrap(input), options);
+  }
+
+  @Override
+  public ByteBuffer compress(ByteBuffer output, ByteBuffer input, CodecOptions options)
+    throws CodecException
+  {
+    if (input == null || input.remaining() == 0) return ByteBuffer.allocate(0);
 
     // Output buffer (see class comments for justification of size).
-    long bufferSize = ((long) input.length * 141) / 100 + 3;
+    long bufferSize = ((long) input.remaining() * 141) / 100 + 3;
     if (bufferSize > Integer.MAX_VALUE) {
       throw new CodecException("Output buffer is greater than 2 GB");
     }
@@ -159,12 +166,12 @@ public class LZWCodec extends BaseCodec {
 
     // Names of these variables are taken from TIFF specification.
     // The first byte of input is handled specially.
-    int tiffOmega = input[0] & 0xff;
+    int tiffOmega = input.get() & 0xff;
 
     // Main loop.
   reading:
-    for (int currInPos=1; currInPos<input.length; currInPos++) {
-      int tiffK = input[currInPos] & 0xff;
+    while (input.hasRemaining()) {
+      int tiffK = input.get() & 0xff;
       int hashKey = (tiffOmega << 8) | tiffK;
       int hashCode = (hashKey * HASH_STEP) % HASH_SIZE;
 
