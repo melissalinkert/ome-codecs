@@ -172,6 +172,16 @@ public abstract class BaseCodec implements Codec {
     return ByteBuffer.wrap(out);
   }
 
+  /* @see Codec#compress(ByteBuffer, ByteBuffer, CodecOptions) */
+  @Override
+  public ByteBuffer compress(ByteBuffer target, ByteBuffer input, CodecOptions options)
+    throws CodecException
+  {
+    byte[] buffer = new byte[options.maxBytes];
+    input.get(buffer);
+    return compress(target, buffer, options);
+  }
+
   /* @see Codec#decompress(byte[]) */
   @Override
   public byte[] decompress(byte[] data) throws CodecException {
