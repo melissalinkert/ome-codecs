@@ -65,9 +65,9 @@
 
   <dependencies>
     <dependency>
-      <groupId>org.openmicroscopy</groupId>
-      <artifactId>ome-jai</artifactId>
-      <version>${ome-jai.version}</version>
+      <groupId>com.github.jai-imageio</groupId>
+      <artifactId>jai-imageio-jpeg2000</artifactId>
+      <version>1.4.0</version>
     </dependency>
     <dependency>
       <groupId>org.openmicroscopy</groupId>
@@ -89,7 +89,6 @@
 
   <properties>
     <ome-common.version>6.0.26</ome-common.version>
-    <ome-jai.version>0.1.5</ome-jai.version>
 
     <!-- NB: Avoid platform encoding warning when copying resources. -->
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -191,7 +190,7 @@
                 <include>%regex[.*Missing.*Test.*]</include>
               </includes>
               <classpathDependencyExcludes>
-                 <classpathDependencyExcludes>org.openmicroscopy:ome-jai</classpathDependencyExcludes>
+                 <classpathDependencyExcludes>com.github.jai-imageio:jai-imageio-jpeg2000</classpathDependencyExcludes>
               </classpathDependencyExcludes>
             </configuration>
           </execution>
